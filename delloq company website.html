@@ -1,0 +1,1482 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Delloq â€” We Build Interfaces That Endure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          mono: ['"Space Mono"', 'monospace'],
+        },
+        colors: {
+          ink: '#070709',
+          panel: '#101014',
+          panel2: '#15151B',
+          line: '#23232A',
+          muted: '#8D8D98',
+          faint: '#5A5A66',
+          magenta: '#FF2E9A',
+          orange: '#FF8A1E',
+          gold: '#FFB01E',
+        }
+      }
+    }
+  }
+</script>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-sans antialiased">
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Live OOP Moving Objects Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- HEADER (Minimal, matching Figma design) -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 bg-ink/60 backdrop-blur-md border-b border-white/[0.04] transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-1.5" aria-label="Delloq Home">
+        <span class="font-serif font-bold text-xl tracking-tight text-white">Delloq</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-magenta live-dot mt-1"></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-9 text-[10px] font-mono uppercase tracking-[0.16em] text-muted">
+        <a href="#services" class="nav-link hover:text-white">Services</a>
+        <a href="#work" class="nav-link hover:text-white">Work</a>
+        <a href="#process" class="nav-link hover:text-white">Process</a>
+        <a href="#contact" class="nav-link hover:text-white">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex grad-btn text-[10px] font-mono font-bold uppercase tracking-[0.08em] px-4 py-2 rounded-full">
+          Start a Project
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false"
+          class="md:hidden w-9 h-9 rounded-full border border-line bg-panel/80 flex flex-col items-center justify-center gap-1.5">
+          <span class="w-4 h-0.5 bg-white transition-transform duration-200 origin-center" id="burger-top"></span>
+          <span class="w-4 h-0.5 bg-white transition-transform duration-200 origin-center" id="burger-bot"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-line bg-ink/95 backdrop-blur-xl px-6 py-5 space-y-4">
+      <div class="flex flex-col space-y-3 text-xs font-mono uppercase tracking-[0.14em] text-muted">
+        <a href="#services" class="mobile-nav-link hover:text-white py-1">Services</a>
+        <a href="#work" class="mobile-nav-link hover:text-white py-1">Work</a>
+        <a href="#process" class="mobile-nav-link hover:text-white py-1">Process</a>
+        <a href="#contact" class="mobile-nav-link hover:text-white py-1">Contact</a>
+      </div>
+      <a href="#contact" class="mobile-nav-link grad-btn inline-block text-[11px] font-mono font-bold uppercase tracking-wider px-5 py-2.5 rounded-full">
+        Start a Project
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="top" class="relative min-h-[92vh] flex flex-col items-center justify-center pt-28 pb-20 px-6 md:px-10 text-center overflow-hidden">
+      <div class="max-w-5xl mx-auto w-full">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-panel/70 backdrop-blur-md text-[10px] font-mono tracking-wider text-muted mb-8">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
+          Available for projects â€” Q4 2026
+        </div>
+
+        <h1 class="font-serif font-bold text-5xl sm:text-7xl md:text-[88px] leading-[1.02] tracking-tight text-white">
+          We Build
+        </h1>
+        <h1 class="font-serif italic font-bold text-5xl sm:text-7xl md:text-[88px] leading-[1.02] tracking-tight grad-italic md:-ml-24">
+          Interfaces
+        </h1>
+        <h1 class="font-serif font-bold text-5xl sm:text-7xl md:text-[88px] leading-[1.02] tracking-tight outline-serif">
+          That Endure.
+        </h1>
+
+        <p class="mt-8 text-muted text-sm md:text-[15px] max-w-lg mx-auto leading-relaxed">
+          We are a digital design studio partnering with ambitious companies to engineer
+          precise interfaces, timeless visual identity, and scalable applications.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <a href="#work" class="grad-btn text-[10.5px] font-mono font-bold uppercase tracking-[0.08em] px-6 py-3 rounded-full">
+            View Selected Work
+          </a>
+          <a href="#contact" class="border border-white/20 bg-ink/40 backdrop-blur-sm text-white text-[10.5px] font-mono uppercase tracking-[0.08em] px-6 py-3 rounded-full hover:border-orange/60 transition-colors">
+            Get in Touch
+          </a>
+        </div>
+
+        <a href="#services" class="mt-16 inline-flex flex-col items-center gap-2 text-faint hover:text-white transition-colors">
+          <span class="font-mono text-[9px] tracking-[0.25em] uppercase">Scroll</span>
+          <span class="w-px h-9 bg-gradient-to-b from-white/40 to-transparent"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap border-y border-white/[0.06] bg-ink/80 backdrop-blur-sm py-4 overflow-hidden select-none">
+      <div class="marquee-track font-mono text-[10.5px] tracking-[0.16em] text-muted">
+        <div class="flex items-center gap-9 pr-9">
+          <span class="flex items-center gap-2.5"><span class="text-magenta">â„â„</span>REACT</span>
+          <span class="flex items-center gap-2.5"><span class="text-orange">â„â„</span>NEXT.JS</span>
+          <span class="flex items-center gap-2.5"><span class="text-magenta">â„â„</span>TYPESCRIPT</span>
+          <span class="flex items-center gap-2.5"><span class="text-orange">â„â„</span>GSAP</span>
+          <span class="flex items-center gap-2.5"><span class="text-magenta">â„â„</span>WEBGL</span>
+          <span class="flex items-center gap-2.5"><span class="text-orange">â„â„</span>TAILWIND</span>
+          <span class="flex items-center gap-2.5"><span class="text-magenta">â„â„</span>FRAMER MOTION</span>
+          <span class="flex items-center gap-2.5"><span class="text-orange">â„â„</span>THREE.JS</span>
+          <span class="flex items-center gap-2.5"><span class="text-magenta">â„â„</span>PRISMA</span>
+          <span class="flex items-center gap-2.5"><span class="text-orange">â„â„</span>FIGMA</span>
+          <span class="flex items-center gap-2.5"><span class="text-magenta">â„â„</span>VERCEL</span>
+        </div>
+        <div class="flex items-center gap-9 pr-9" aria-hidden="true">
+          <span class="flex items-center gap-2.5"><span class="text-magenta">â„â„</span>REACT</span>
+          <span class="flex items-center gap-2.5"><span class="text-orange">â„â„</span>NEXT.JS</span>
+          <span class="flex items-center gap-2.5"><span class="text-magenta">â„â„</span>TYPESCRIPT</span>
+          <span class="flex items-center gap-2.5"><span class="text-orange">â„â„</span>GSAP</span>
+          <span class="flex items-center gap-2.5"><span class="text-magenta">â„â„</span>WEBGL</span>
+          <span class="flex items-center gap-2.5"><span class="text-orange">â„â„</span>TAILWIND</span>
+          <span class="flex items-center gap-2.5"><span class="text-magenta">â„â„</span>FRAMER MOTION</span>
+          <span class="flex items-center gap-2.5"><span class="text-orange">â„â„</span>THREE.JS</span>
+          <span class="flex items-center gap-2.5"><span class="text-magenta">â„â„</span>PRISMA</span>
+          <span class="flex items-center gap-2.5"><span class="text-orange">â„â„</span>FIGMA</span>
+          <span class="flex items-center gap-2.5"><span class="text-magenta">â„â„</span>VERCEL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services" class="px-6 md:px-10 py-28 max-w-6xl mx-auto">
+      <div class="reveal mb-12">
+        <div class="font-mono text-[10px] tracking-[0.18em] text-orange uppercase mb-3">Capabilities</div>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl md:text-[44px] leading-[1.12] max-w-lg text-white">
+          Services Tailored for Modern Platforms
+        </h2>
+      </div>
+      <div id="services-grid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section id="work" class="px-6 md:px-10 py-16 max-w-6xl mx-auto">
+      <div class="reveal flex items-end justify-between flex-wrap gap-4 mb-10">
+        <div>
+          <div class="font-mono text-[10px] tracking-[0.18em] text-orange uppercase mb-3">Selected Work</div>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl md:text-[44px] leading-[1.12] text-white">
+            Engineering Lasting<br class="hidden sm:block" /> Impressions
+          </h2>
+        </div>
+        <button id="open-archives-btn" type="button"
+          class="border border-white/15 bg-panel/70 backdrop-blur-md text-[10px] font-mono uppercase tracking-[0.1em] px-5 py-2.5 rounded-full text-white/90 hover:border-orange/60 hover:text-white transition-colors">
+          View Archives
+        </button>
+      </div>
+
+      <!-- Asymmetric Bento Grid matching Figma design -->
+      <div class="reveal grid md:grid-cols-2 gap-5">
+        <!-- Big Left Card: Aethon Finance -->
+        <button type="button" data-project-id="aethon"
+          class="work-card rounded-2xl min-h-[420px] md:min-h-[460px] flex flex-col justify-between p-6 text-left cursor-pointer w-full group">
+          <img src="assets/aethon-finance.jpg" alt="Aethon Finance"
+            class="absolute inset-0 w-full h-full object-cover object-center" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/25 pointer-events-none"></div>
+          <div class="relative z-10 w-8 h-8 rounded-full border border-white/25 bg-black/35 backdrop-blur-md flex items-center justify-center text-xs text-white group-hover:border-orange group-hover:text-orange transition-colors">
+            â†—
+          </div>
+          <div class="relative z-10">
+            <h3 class="font-serif font-bold text-2xl sm:text-[26px] text-white">Aethon Finance</h3>
+            <p class="text-white/65 text-[11px] font-mono mt-1">Fintech Platform â€” 2026</p>
+          </div>
+        </button>
+
+        <!-- Right Stack: 3 Horizontal Image Cards -->
+        <div class="grid gap-5">
+          <button type="button" data-project-id="verdant"
+            class="work-card rounded-2xl min-h-[140px] flex flex-col justify-between p-5 text-left cursor-pointer w-full group">
+            <img src="assets/verdant-health.jpg" alt="Verdant Health"
+              class="absolute inset-0 w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-black/15 pointer-events-none"></div>
+            <div class="relative z-10 w-7 h-7 rounded-full border border-white/25 bg-black/35 backdrop-blur-md flex items-center justify-center text-[11px] text-white group-hover:border-orange group-hover:text-orange transition-colors">
+              â†—
+            </div>
+            <div class="relative z-10 mt-5">
+              <h3 class="font-serif font-bold text-xl text-white">Verdant Health</h3>
+              <p class="text-white/65 text-[10.5px] font-mono mt-0.5">Wellness App â€” 2025</p>
+            </div>
+          </button>
+
+          <button type="button" data-project-id="noctis"
+            class="work-card rounded-2xl min-h-[140px] flex flex-col justify-between p-5 text-left cursor-pointer w-full group">
+            <img src="assets/noctis-studio.jpg" alt="Noctis Studio"
+              class="absolute inset-0 w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-black/10 pointer-events-none"></div>
+            <div class="relative z-10 w-7 h-7 rounded-full border border-white/25 bg-black/35 backdrop-blur-md flex items-center justify-center text-[11px] text-white group-hover:border-orange group-hover:text-orange transition-colors">
+              â†—
+            </div>
+            <div class="relative z-10 mt-5">
+              <h3 class="font-serif font-bold text-xl text-white">Noctis Studio</h3>
+              <p class="text-white/65 text-[10.5px] font-mono mt-0.5">Creative Agency â€” 2025</p>
+            </div>
+          </button>
+
+          <button type="button" data-project-id="lumina"
+            class="work-card rounded-2xl min-h-[140px] flex flex-col justify-between p-5 text-left cursor-pointer w-full group">
+            <img src="assets/lumina-ai.jpg" alt="Lumina AI"
+              class="absolute inset-0 w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-black/15 pointer-events-none"></div>
+            <div class="relative z-10 w-7 h-7 rounded-full border border-white/25 bg-black/35 backdrop-blur-md flex items-center justify-center text-[11px] text-white group-hover:border-orange group-hover:text-orange transition-colors">
+              â†—
+            </div>
+            <div class="relative z-10 mt-5">
+              <h3 class="font-serif font-bold text-xl text-white">Lumina AI</h3>
+              <p class="text-white/65 text-[10.5px] font-mono mt-0.5">SaaS Dashboard â€” 2026</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS (Left-aligned inside 4 dark bordered cards, exact Figma layout) -->
+    <section id="stats-section" class="px-6 md:px-10 py-20 max-w-6xl mx-auto">
+      <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="studio-card rounded-xl p-6 text-left">
+          <div class="font-serif font-bold text-4xl md:text-[42px] grad-text leading-none" data-counter="47" data-suffix="+">0+</div>
+          <div class="text-faint text-[9.5px] font-mono tracking-[0.14em] uppercase mt-3">Projects Delivered</div>
+        </div>
+        <div class="studio-card rounded-xl p-6 text-left">
+          <div class="font-serif font-bold text-4xl md:text-[42px] grad-text leading-none" data-counter="9" data-suffix="">0</div>
+          <div class="text-faint text-[9.5px] font-mono tracking-[0.14em] uppercase mt-3">Years of Craft</div>
+        </div>
+        <div class="studio-card rounded-xl p-6 text-left">
+          <div class="font-serif font-bold text-4xl md:text-[42px] grad-text leading-none" data-counter="100" data-suffix="%">0%</div>
+          <div class="text-faint text-[9.5px] font-mono tracking-[0.14em] uppercase mt-3">Client Retention</div>
+        </div>
+        <div class="studio-card rounded-xl p-6 text-left">
+          <div class="font-serif font-bold text-4xl md:text-[42px] grad-text leading-none" data-counter="3" data-suffix="M+">0M+</div>
+          <div class="text-faint text-[9.5px] font-mono tracking-[0.14em] uppercase mt-3">Users Reached</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="px-6 md:px-10 py-20 max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-start">
+      <div class="reveal">
+        <div class="font-mono text-[10px] tracking-[0.18em] text-orange uppercase mb-3">Our Process</div>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl md:text-[42px] leading-[1.12] text-white mb-4">
+          Rigorous Craft,<br />Predictable Shipping
+        </h2>
+        <p class="text-muted text-xs sm:text-sm leading-relaxed mb-8 max-w-sm">
+          We design in the open. Our development and visual methodology is
+          highly iterative, transparent, and built to remove uncertainty at every milestone.
+        </p>
+
+        <!-- Studio Photo with subtle dynamic active phase caption -->
+        <div class="relative rounded-2xl overflow-hidden border border-white/10 aspect-[4/3] group">
+          <img src="assets/process-studio.jpg" alt="Delloq Studio Workspace"
+            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
+          <div id="process-badge" class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/10">
+            <!-- updated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Vertical Connected Timeline -->
+      <div class="reveal relative pl-6 md:pt-6">
+        <div class="absolute left-[7px] top-8 bottom-8 w-px bg-white/10" aria-hidden="true"></div>
+        <div id="process-steps" class="space-y-8"></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="px-6 md:px-10 py-24 max-w-6xl mx-auto">
+      <div class="reveal text-center mb-12">
+        <div class="font-mono text-[10px] tracking-[0.18em] text-orange uppercase mb-3">Testimonials</div>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl md:text-[42px] text-white">
+          Trusted by Builders &amp; Pioneers
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="reveal studio-card rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="font-serif text-4xl text-orange leading-none mb-4">&ldquo;</div>
+            <p class="text-muted text-xs sm:text-[13px] leading-relaxed mb-7">
+              Delloq delivered an incredibly scalable system. Their technical execution was as flawless as their architectural designs.
+            </p>
+          </div>
+          <div>
+            <div class="font-serif font-bold text-sm text-white">Marcus Vance</div>
+            <div class="text-faint text-[10px] font-mono mt-0.5">CTO, Aethon Finance</div>
+          </div>
+        </div>
+
+        <div class="reveal studio-card rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="font-serif text-4xl text-magenta leading-none mb-4">&ldquo;</div>
+            <p class="text-muted text-xs sm:text-[13px] leading-relaxed mb-7">
+              They operate with a level of intentionality that is rare. They didn't just build our app; they shaped our operational strategy.
+            </p>
+          </div>
+          <div>
+            <div class="font-serif font-bold text-sm grad-text">Elena Rostova</div>
+            <div class="text-faint text-[10px] font-mono mt-0.5">Founder, Verdant Health</div>
+          </div>
+        </div>
+
+        <div class="reveal studio-card rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="font-serif text-4xl text-gold leading-none mb-4">&ldquo;</div>
+            <p class="text-muted text-xs sm:text-[13px] leading-relaxed mb-7">
+              The motion guidelines Delloq produced are now our core design system foundation. Incredibly high-fidelity deliverables.
+            </p>
+          </div>
+          <div>
+            <div class="font-serif font-bold text-sm text-white">Silas Croft</div>
+            <div class="text-faint text-[10px] font-mono mt-0.5">Creative Director, Noctis Studio</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="px-6 md:px-10 py-28 text-center relative cta-glow">
+      <div class="reveal max-w-4xl mx-auto">
+        <h2 class="font-serif font-bold text-4xl sm:text-6xl md:text-[68px] leading-[1.05] text-white">
+          Ready to Build
+        </h2>
+        <h2 class="font-serif italic font-bold text-4xl sm:text-6xl md:text-[68px] leading-[1.05] grad-italic md:-ml-28 mb-9">
+          Something Great?
+        </h2>
+        <a href="#contact" class="grad-btn inline-block text-[10.5px] font-mono font-bold uppercase tracking-[0.1em] px-7 py-3 rounded-full">
+          Let's Talk
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="px-6 md:px-10 py-20 max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start">
+      <div class="reveal md:pt-4">
+        <div class="font-mono text-[10px] tracking-[0.18em] text-orange uppercase mb-3">Get in Touch</div>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl md:text-[42px] leading-[1.12] text-white mb-8 max-w-md">
+          Let's Bring Intentional Design to Your Platform
+        </h2>
+
+        <div class="space-y-4 text-xs sm:text-sm">
+          <button id="copy-email-btn" type="button"
+            class="flex items-center gap-3.5 text-muted hover:text-white transition-colors group">
+            <span class="w-8 h-8 rounded-full border border-white/10 bg-panel flex items-center justify-center text-orange text-xs group-hover:border-orange/60 transition-colors">âœ‰</span>
+            <span>hello@delloq.com</span>
+            <span class="text-[9.5px] font-mono uppercase text-faint group-hover:text-orange transition-colors">(copy)</span>
+          </button>
+          <div class="flex items-center gap-3.5 text-muted">
+            <span class="w-8 h-8 rounded-full border border-white/10 bg-panel flex items-center justify-center text-magenta text-xs">â—Ž</span>
+            <span>London Â· Remote</span>
+          </div>
+          <div class="flex items-center gap-3.5 text-muted">
+            <span class="w-8 h-8 rounded-full border border-white/10 bg-panel flex items-center justify-center text-gold text-xs">â±</span>
+            <span>&lt; 24h response time</span>
+          </div>
+        </div>
+
+        <div id="saved-inquiries-box" class="hidden mt-8 p-3.5 rounded-xl border border-white/10 bg-panel/70 text-[11px] font-mono text-muted max-w-xs">
+          <div class="flex items-center justify-between gap-3">
+            <span>Saved locally: <strong id="saved-count" class="text-white">0</strong></span>
+            <button id="clear-inquiries-btn" type="button" class="text-faint hover:text-magenta transition-colors underline">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bordered Form Card -->
+      <div class="reveal">
+        <div class="studio-card rounded-2xl p-6 sm:p-8">
+          <form id="contact-form" class="space-y-4" novalidate>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-name" class="text-[9.5px] font-mono text-faint tracking-[0.12em] uppercase">Name *</label>
+                <input id="f-name" name="name" type="text" required placeholder="Your name"
+                  class="field w-full mt-1.5 bg-ink/80 border border-white/[0.08] rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-faint outline-none transition-all" />
+              </div>
+              <div>
+                <label for="f-company" class="text-[9.5px] font-mono text-faint tracking-[0.12em] uppercase">Company</label>
+                <input id="f-company" name="company" type="text" placeholder="Acme Corp"
+                  class="field w-full mt-1.5 bg-ink/80 border border-white/[0.08] rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-faint outline-none transition-all" />
+              </div>
+            </div>
+            <div>
+              <label for="f-email" class="text-[9.5px] font-mono text-faint tracking-[0.12em] uppercase">Email *</label>
+              <input id="f-email" name="email" type="email" required placeholder="you@company.com"
+                class="field w-full mt-1.5 bg-ink/80 border border-white/[0.08] rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-faint outline-none transition-all" />
+            </div>
+            <div>
+              <label for="f-budget" class="text-[9.5px] font-mono text-faint tracking-[0.12em] uppercase">Budget Range</label>
+              <select id="f-budget" name="budget"
+                class="field w-full mt-1.5 bg-ink/80 border border-white/[0.08] rounded-lg px-3.5 py-2.5 text-xs text-white outline-none transition-all">
+                <option>$15kâ€“$50k</option>
+                <option>$50kâ€“$100k</option>
+                <option>$100k+</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-message" class="text-[9.5px] font-mono text-faint tracking-[0.12em] uppercase">Message *</label>
+              <textarea id="f-message" name="message" rows="4" required placeholder="Tell us about your platform..."
+                class="field w-full mt-1.5 bg-ink/80 border border-white/[0.08] rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-faint outline-none resize-none transition-all"></textarea>
+            </div>
+            <input type="hidden" id="f-service" value="Web Development" />
+            <p id="form-error" class="hidden text-[11px] font-mono text-magenta"></p>
+            <button id="submit-btn" type="submit"
+              class="grad-btn text-[10.5px] font-mono font-bold uppercase tracking-[0.08em] px-6 py-2.5 rounded-full inline-flex items-center justify-center gap-2">
+              <span id="submit-text">Send Message</span>
+              <svg id="submit-spinner" class="hidden w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+              </svg>
+            </button>
+          </form>
+
+          <!-- Success View -->
+          <div id="form-success" class="hidden text-center py-8 space-y-4">
+            <div class="w-12 h-12 mx-auto rounded-full bg-gradient-to-br from-magenta to-orange flex items-center justify-center text-ink text-xl font-bold">âœ“</div>
+            <h3 class="font-serif font-bold text-2xl">Message Received</h3>
+            <p class="text-muted text-xs max-w-xs mx-auto leading-relaxed">
+              Thanks <span id="success-name" class="text-white font-medium"></span> â€” we received your inquiry (<span id="success-service" class="text-orange"></span>) and will reply within 24 hours.
+            </p>
+            <button id="reset-form-btn" type="button"
+              class="border border-white/15 text-[10.5px] font-mono uppercase tracking-wider text-white px-5 py-2 rounded-full hover:border-orange/60 transition-colors">
+              Send another
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (with Figma gradient hairline) -->
+  <footer class="mt-10 bg-ink/90 backdrop-blur-md">
+    <div class="footer-hairline"></div>
+    <div class="px-6 md:px-10 py-14 max-w-6xl mx-auto">
+      <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-10">
+        <div>
+          <a href="#top" class="inline-flex items-center gap-1.5 mb-3">
+            <span class="font-serif font-bold text-xl text-white">Delloq</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-orange mt-1"></span>
+          </a>
+          <p class="text-faint text-xs leading-relaxed">Digital experience, crafted with intent.</p>
+        </div>
+        <div>
+          <div class="font-mono text-[9.5px] tracking-[0.16em] text-faint uppercase mb-4">Studio</div>
+          <div class="space-y-2.5 text-xs text-muted">
+            <div><button type="button" data-info-modal="about" class="hover:text-white transition-colors">About</button></div>
+            <div><button type="button" data-info-modal="careers" class="hover:text-white transition-colors">Careers</button></div>
+            <div><button type="button" data-info-modal="blog" class="hover:text-white transition-colors">Blog</button></div>
+          </div>
+        </div>
+        <div>
+          <div class="font-mono text-[9.5px] tracking-[0.16em] text-faint uppercase mb-4">Connect</div>
+          <div class="space-y-2.5 text-xs text-muted">
+            <div><a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Twitter</a></div>
+            <div><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Instagram</a></div>
+            <div><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a></div>
+          </div>
+        </div>
+        <div>
+          <div class="font-mono text-[9.5px] tracking-[0.16em] text-faint uppercase mb-4">Legal</div>
+          <div class="space-y-2.5 text-xs text-muted">
+            <div><button type="button" data-info-modal="privacy" class="hover:text-white transition-colors">Privacy</button></div>
+            <div><button type="button" data-info-modal="terms" class="hover:text-white transition-colors">Terms</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-4 mt-14 pt-6 border-t border-white/[0.06] text-faint text-[10px] font-mono">
+        <span>Â© 2026 Delloq Studio.</span>
+        <span>Built with precision. Shipped with scale.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle floating Motion toggle (bottom-left so header stays 100% clean) -->
+  <button id="motion-toggle" type="button" title="Toggle moving background objects"
+    class="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 border border-white/10 bg-ink/80 backdrop-blur-md hover:border-orange/50 text-[9.5px] font-mono uppercase tracking-wider text-muted hover:text-white px-3 py-1.5 rounded-full transition-colors shadow-lg">
+    <span id="motion-dot" class="w-1.5 h-1.5 rounded-full bg-magenta"></span>
+    <span id="motion-label">Motion: On</span>
+  </button>
+
+  <!-- REUSABLE MODAL -->
+  <div id="modal-backdrop" class="modal-backdrop fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-panel border border-white/10 rounded-2xl shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 border-b border-white/[0.08] bg-panel/95 backdrop-blur-md">
+        <span id="modal-kicker" class="font-mono text-[10px] uppercase tracking-[0.16em] text-orange"></span>
+        <button id="modal-close" type="button" aria-label="Close dialog"
+          class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-muted hover:text-white hover:border-white/30 transition-colors text-xs">
+          âœ•
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 sm:p-8"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast fixed bottom-5 right-5 z-[80] max-w-xs bg-panel2 border border-orange/40 text-white text-[11px] font-mono px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5">
+    <span class="w-1.5 h-1.5 rounded-full bg-orange shrink-0"></span>
+    <span id="toast-text">Done</span>
+  </div>
+
+<script>
+/* =========================================================================
+   1. OOP MOVING OBJECTS BACKGROUND ENGINE
+   Objects that move using clean JavaScript classes:
+   - AmbientOrb (drifting magenta/orange/violet glow spheres)
+   - FloatingObject (rotating wireframe hexagons, diamonds, rings, cubes, triangles, crosses)
+   - ConstellationParticle (drifting nodes with subtle connecting lines)
+   - BackgroundScene (scene controller, DPR canvas, mouse parallax/repulsion, scroll depth)
+   ========================================================================= */
+
+class AmbientOrb {
+  constructor(w, h, color, radius, speedFactor) {
+    this.x = Math.random() * w;
+    this.y = Math.random() * h;
+    this.radius = radius;
+    this.color = color;
+    this.vx = (Math.random() - 0.5) * 0.24 * speedFactor;
+    this.vy = (Math.random() - 0.5) * 0.24 * speedFactor;
+    this.phase = Math.random() * Math.PI * 2;
+    this.pulseSpeed = 0.004 + Math.random() * 0.005;
+  }
+  update(w, h) {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.phase += this.pulseSpeed;
+    const m = this.radius * 0.6;
+    if (this.x < -m) this.x = w + m;
+    if (this.x > w + m) this.x = -m;
+    if (this.y < -m) this.y = h + m;
+    if (this.y > h + m) this.y = -m;
+  }
+  draw(ctx, intensity) {
+    const r = this.radius * (1 + Math.sin(this.phase) * 0.1);
+    const g = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, r);
+    g.addColorStop(0, this.color.replace('{a}', (0.14 * intensity).toFixed(3)));
+    g.addColorStop(0.55, this.color.replace('{a}', (0.045 * intensity).toFixed(3)));
+    g.addColorStop(1, 'rgba(7,7,9,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+class FloatingObject {
+  constructor(w, h) {
+    const types = ['hexagon', 'diamond', 'ring', 'cube', 'triangle', 'plus'];
+    const palette = ['#FF2E9A', '#FF8A1E', '#FFB01E', '#A855F7', '#7C7C8A'];
+    this.type = types[Math.floor(Math.random() * types.length)];
+    this.depth = 0.35 + Math.random() * 0.8;
+    this.size = (16 + Math.random() * 34) * this.depth;
+    this.x = Math.random() * w;
+    this.y = Math.random() * h;
+    this.vx = (Math.random() - 0.5) * 0.3 * this.depth;
+    this.vy = -(0.12 + Math.random() * 0.25) * this.depth;
+    this.angle = Math.random() * Math.PI * 2;
+    this.spin = (Math.random() - 0.5) * 0.007;
+    this.color = palette[Math.floor(Math.random() * palette.length)];
+    this.alpha = (0.15 + Math.random() * 0.2) * this.depth;
+    this.wobble = Math.random() * Math.PI * 2;
+  }
+  update(w, h, mouse, scrollDelta) {
+    this.wobble += 0.011;
+    this.x += this.vx + Math.sin(this.wobble) * 0.14;
+    this.y += this.vy - scrollDelta * 0.12 * this.depth;
+    this.angle += this.spin;
+
+    if (mouse.active) {
+      const dx = this.x - mouse.x;
+      const dy = this.y - mouse.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 165 && dist > 1) {
+        const push = ((165 - dist) / 165) * 0.85 * this.depth;
+        this.x += (dx / dist) * push;
+        this.y += (dy / dist) * push;
+        this.angle += 0.008 * push;
+      }
+    }
+
+    const pad = this.size + 45;
+    if (this.x < -pad) this.x = w + pad;
+    if (this.x > w + pad) this.x = -pad;
+    if (this.y < -pad) this.y = h + pad;
+    if (this.y > h + pad) this.y = -pad;
+  }
+  draw(ctx, ox, oy) {
+    ctx.save();
+    ctx.translate(this.x + ox * this.depth, this.y + oy * this.depth);
+    ctx.rotate(this.angle);
+    ctx.strokeStyle = this.color;
+    ctx.globalAlpha = this.alpha;
+    ctx.lineWidth = Math.max(0.9, 1.2 * this.depth);
+    const s = this.size;
+
+    if (this.type === 'hexagon') {
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i;
+        i === 0 ? ctx.moveTo(Math.cos(a) * s, Math.sin(a) * s) : ctx.lineTo(Math.cos(a) * s, Math.sin(a) * s);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    } else if (this.type === 'diamond') {
+      ctx.beginPath();
+      ctx.moveTo(0, -s); ctx.lineTo(s * 0.68, 0); ctx.lineTo(0, s); ctx.lineTo(-s * 0.68, 0);
+      ctx.closePath();
+      ctx.stroke();
+    } else if (this.type === 'ring') {
+      ctx.beginPath(); ctx.arc(0, 0, s * 0.72, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([4, 6]);
+      ctx.beginPath(); ctx.arc(0, 0, s, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+    } else if (this.type === 'cube') {
+      const r = s * 0.72;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i - Math.PI / 6;
+        i === 0 ? ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r) : ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.closePath(); ctx.stroke();
+      for (let i = 0; i < 6; i += 2) {
+        const a = (Math.PI / 3) * i - Math.PI / 6;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); ctx.stroke();
+      }
+    } else if (this.type === 'triangle') {
+      ctx.beginPath();
+      for (let i = 0; i < 3; i++) {
+        const a = (Math.PI * 2 / 3) * i - Math.PI / 2;
+        i === 0 ? ctx.moveTo(Math.cos(a) * s, Math.sin(a) * s) : ctx.lineTo(Math.cos(a) * s, Math.sin(a) * s);
+      }
+      ctx.closePath(); ctx.stroke();
+    } else {
+      const arm = s * 0.5;
+      ctx.beginPath();
+      ctx.moveTo(-arm, 0); ctx.lineTo(arm, 0);
+      ctx.moveTo(0, -arm); ctx.lineTo(0, arm);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+}
+
+class ConstellationParticle {
+  constructor(w, h) {
+    const palette = ['#FF2E9A', '#FF8A1E', '#FFB01E', '#FFFFFF'];
+    this.x = Math.random() * w;
+    this.y = Math.random() * h;
+    this.vx = (Math.random() - 0.5) * 0.3;
+    this.vy = (Math.random() - 0.5) * 0.3;
+    this.r = 0.9 + Math.random() * 1.5;
+    this.color = palette[Math.floor(Math.random() * palette.length)];
+    this.alpha = 0.2 + Math.random() * 0.38;
+  }
+  update(w, h) {
+    this.x += this.vx;
+    this.y += this.vy;
+    if (this.x < 0) this.x = w;
+    if (this.x > w) this.x = 0;
+    if (this.y < 0) this.y = h;
+    if (this.y > h) this.y = 0;
+  }
+  draw(ctx) {
+    ctx.globalAlpha = this.alpha;
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
+
+class BackgroundScene {
+  constructor(canvasId) {
+    this.canvas = document.getElementById(canvasId);
+    this.ctx = this.canvas.getContext('2d');
+    this.mouse = { x: 0, y: 0, tx: 0, ty: 0, active: false };
+    this.lastScrollY = window.scrollY;
+    this.mode = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on';
+    this.raf = null;
+
+    this.resize();
+    this.seed();
+    this.bind();
+    if (this.mode === 'on') this.start();
+    else this.renderStatic();
+  }
+  resize() {
+    this.w = window.innerWidth;
+    this.h = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.canvas.width = this.w * dpr;
+    this.canvas.height = this.h * dpr;
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  seed() {
+    const mobile = this.w < 768;
+    this.orbs = [
+      new AmbientOrb(this.w, this.h, 'rgba(255,46,154,{a})', mobile ? 250 : 380, 1.0),
+      new AmbientOrb(this.w, this.h, 'rgba(255,138,30,{a})', mobile ? 260 : 400, 0.9),
+      new AmbientOrb(this.w, this.h, 'rgba(130,50,240,{a})', mobile ? 240 : 350, 0.8),
+    ];
+    this.objects = Array.from({ length: mobile ? 10 : 20 }, () => new FloatingObject(this.w, this.h));
+    this.particles = Array.from({ length: mobile ? 24 : 48 }, () => new ConstellationParticle(this.w, this.h));
+  }
+  bind() {
+    window.addEventListener('resize', () => {
+      this.resize();
+      if (this.mode === 'off') this.renderStatic();
+    });
+    window.addEventListener('mousemove', (e) => {
+      this.mouse.tx = e.clientX;
+      this.mouse.ty = e.clientY;
+      this.mouse.active = true;
+    }, { passive: true });
+    window.addEventListener('mouseleave', () => { this.mouse.active = false; });
+  }
+  setMode(m) {
+    this.mode = m;
+    if (m === 'on') this.start();
+    else { cancelAnimationFrame(this.raf); this.raf = null; this.renderStatic(); }
+  }
+  renderStatic() {
+    this.ctx.clearRect(0, 0, this.w, this.h);
+    this.orbs.forEach(o => o.draw(this.ctx, 0.6));
+  }
+  drawLinks() {
+    const maxDist = this.w < 768 ? 90 : 125;
+    this.ctx.lineWidth = 0.6;
+    for (let i = 0; i < this.particles.length; i++) {
+      const a = this.particles[i];
+      for (let j = i + 1; j < this.particles.length; j++) {
+        const b = this.particles[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < maxDist) {
+          this.ctx.strokeStyle = `rgba(255,138,30,${((1 - d / maxDist) * 0.12).toFixed(3)})`;
+          this.ctx.beginPath(); this.ctx.moveTo(a.x, a.y); this.ctx.lineTo(b.x, b.y); this.ctx.stroke();
+        }
+      }
+      if (this.mouse.active) {
+        const d = Math.hypot(a.x - this.mouse.x, a.y - this.mouse.y);
+        if (d < 140) {
+          this.ctx.strokeStyle = `rgba(255,46,154,${((1 - d / 140) * 0.22).toFixed(3)})`;
+          this.ctx.beginPath(); this.ctx.moveTo(a.x, a.y); this.ctx.lineTo(this.mouse.x, this.mouse.y); this.ctx.stroke();
+        }
+      }
+    }
+  }
+  tick() {
+    if (this.mode !== 'on') return;
+    const sy = window.scrollY;
+    const sDelta = Math.max(-32, Math.min(32, sy - this.lastScrollY));
+    this.lastScrollY = sy;
+
+    this.mouse.x += (this.mouse.tx - this.mouse.x) * 0.08;
+    this.mouse.y += (this.mouse.ty - this.mouse.y) * 0.08;
+    const ox = ((this.mouse.x || this.w / 2) - this.w / 2) * -0.02;
+    const oy = ((this.mouse.y || this.h / 2) - this.h / 2) * -0.02;
+
+    this.ctx.clearRect(0, 0, this.w, this.h);
+    this.orbs.forEach(o => { o.update(this.w, this.h); o.draw(this.ctx, 1); });
+    this.particles.forEach(p => { p.update(this.w, this.h); p.draw(this.ctx); });
+    this.drawLinks();
+    this.objects.forEach(obj => { obj.update(this.w, this.h, this.mouse, sDelta); obj.draw(this.ctx, ox, oy); });
+
+    this.raf = requestAnimationFrame(() => this.tick());
+  }
+  start() { if (!this.raf) this.raf = requestAnimationFrame(() => this.tick()); }
+}
+
+/* =========================================================================
+   2. DATA
+   ========================================================================= */
+
+const SERVICES = [
+  {
+    id: 'web-dev',
+    num: '01',
+    icon: '&gt;_',
+    iconClass: 'text-magenta bg-magenta/10 border-magenta/20',
+    title: 'Web Development',
+    short: 'Architecting blindingly fast, accessible, and future-proof digital applications with rock-solid server-side integration.',
+    tags: ['React', 'Next.js', 'PostgreSQL', 'Supabase'],
+    timeline: '6â€“12 weeks',
+    starting: '$25,000',
+    deliverables: [
+      'Production Next.js / React architecture with TypeScript',
+      'Database modeling, API routes & authentication',
+      'Performance audits targeting 95+ Core Web Vitals',
+      'CI/CD pipeline, observability & launch handoff'
+    ]
+  },
+  {
+    id: 'ui-ux',
+    num: '02',
+    icon: 'â—Ž',
+    iconClass: 'text-orange bg-orange/10 border-orange/20',
+    title: 'UI/UX Design',
+    short: 'Delivering highly refined, modern user experiences rooted in deep user research, logical architecture, and visual precision.',
+    tags: ['Figma', 'Research', 'Systems', 'Prototypes'],
+    timeline: '4â€“8 weeks',
+    starting: '$18,000',
+    deliverables: [
+      'Stakeholder interviews & information architecture',
+      'Interactive Figma prototypes & usability validation',
+      'Scalable design token system & component library',
+      'Developer-ready redlines & QA reviews'
+    ]
+  },
+  {
+    id: 'brand',
+    num: '03',
+    icon: 'âœ¦',
+    iconClass: 'text-gold bg-gold/10 border-gold/20',
+    title: 'Brand Identity',
+    short: 'Defining expressive brand ecosystems, dynamic type scales, color methodologies, and logo guidelines designed to stand out.',
+    tags: ['Logos', 'Typography', 'Strategy', 'Print'],
+    timeline: '3â€“6 weeks',
+    starting: '$15,000',
+    deliverables: [
+      'Visual positioning & creative direction boards',
+      'Primary wordmark, symbol system & motion logo',
+      'Color, typography & grid specification book',
+      'Social, pitch deck & launch asset templates'
+    ]
+  },
+  {
+    id: 'motion',
+    num: '04',
+    icon: 'âœº',
+    iconClass: 'text-magenta bg-magenta/10 border-magenta/20',
+    title: 'Motion & Interaction',
+    short: 'Breathing life into interfaces with ultra-smooth web interactions, customized GSAP choreography, and robust WebGL environments.',
+    tags: ['GSAP', 'WebGL', 'Three.js', 'Framer Motion'],
+    timeline: '3â€“7 weeks',
+    starting: '$20,000',
+    deliverables: [
+      'Interactive canvas / WebGL ambient experiences',
+      'Scroll-linked choreography & micro-interactions',
+      'Accessible reduced-motion fallbacks',
+      'Documented easing curves & motion guidelines'
+    ]
+  }
+];
+
+const PROJECTS = [
+  {
+    id: 'aethon',
+    title: 'Aethon Finance',
+    category: 'Fintech',
+    year: '2026',
+    subtitle: 'Fintech Platform â€” 2026',
+    image: 'assets/aethon-finance.jpg',
+    summary: 'Re-architecting an institutional treasury dashboard handling $4.2B in quarterly volume with real-time settlement telemetry.',
+    challenge: 'Legacy workflows scattered liquidity data across six disconnected tools, causing costly delays for CFO teams.',
+    solution: 'We unified multi-chain and fiat ledgers into a crisp dark-mode cockpit with keyboard-first navigation and sub-100ms data updates.',
+    metrics: [
+      { label: 'Time to reconcile', val: '-64%' },
+      { label: 'Daily active teams', val: '1,240' },
+      { label: 'NPS score', val: '78' }
+    ],
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Tailwind', 'WebSockets']
+  },
+  {
+    id: 'verdant',
+    title: 'Verdant Health',
+    category: 'Wellness',
+    year: '2025',
+    subtitle: 'Wellness App â€” 2025',
+    image: 'assets/verdant-health.jpg',
+    summary: 'A calm, biometric-aware mobile and web companion connecting preventive clinicians with over 180k members.',
+    challenge: 'Existing health apps overwhelmed patients with noisy charts and harsh notifications.',
+    solution: 'A serene interface guided by progressive disclosure, tactile micro-interactions, and adaptive circadian themes.',
+    metrics: [
+      { label: '90-day retention', val: '+42%' },
+      { label: 'App Store rating', val: '4.9' },
+      { label: 'Active members', val: '185k' }
+    ],
+    stack: ['React Native', 'Figma', 'Supabase', 'Framer Motion']
+  },
+  {
+    id: 'noctis',
+    title: 'Noctis Studio',
+    category: 'Agency',
+    year: '2025',
+    subtitle: 'Creative Agency â€” 2025',
+    image: 'assets/noctis-studio.jpg',
+    summary: 'Flagship interactive portfolio and design system guidelines for a Berlin-based architectural visualization studio.',
+    challenge: 'The agency needed a digital home that felt as sculptural and atmospheric as their physical installations.',
+    solution: 'We built custom motion choreography, fluid editorial grids, and a blazingly fast media pipeline.',
+    metrics: [
+      { label: 'Avg. session time', val: '4m 18s' },
+      { label: 'Inbound leads', val: '3.1x' },
+      { label: 'Lighthouse score', val: '99' }
+    ],
+    stack: ['GSAP', 'Three.js', 'Next.js', 'Sanity']
+  },
+  {
+    id: 'lumina',
+    title: 'Lumina AI',
+    category: 'AI / SaaS',
+    year: '2026',
+    subtitle: 'SaaS Dashboard â€” 2026',
+    image: 'assets/lumina-ai.jpg',
+    summary: 'Multi-agent evaluation console allowing AI engineering teams to inspect traces, latency, and cost regressions live.',
+    challenge: 'Developers needed to debug thousands of branching LLM calls without losing visual clarity.',
+    solution: 'A node-based trace visualizer with instant filtering, diff views, and collaborative annotation links.',
+    metrics: [
+      { label: 'Debug speed', val: '5x faster' },
+      { label: 'Traces / month', val: '18M+' },
+      { label: 'Paid conversion', val: '+38%' }
+    ],
+    stack: ['React', 'TypeScript', 'WebGL', 'Prisma', 'Vercel']
+  }
+];
+
+const ARCHIVE_EXTRA = [
+  { title: 'Kestrel Pay', category: 'Fintech', year: '2024', scope: 'Design System & Web App' },
+  { title: 'Solstice Audio', category: 'Agency', year: '2024', scope: 'Brand Identity & Launch Site' },
+  { title: 'PulseMetrics', category: 'AI / SaaS', year: '2024', scope: 'Analytics Dashboard' },
+  { title: 'Calyx Care', category: 'Wellness', year: '2023', scope: 'Mobile Product Design' },
+  { title: 'Monolith Labs', category: 'AI / SaaS', year: '2023', scope: 'Motion System & Marketing' },
+  { title: 'Nordic Vault', category: 'Fintech', year: '2023', scope: 'Security UX & Portal' }
+];
+
+const PROCESS_STEPS = [
+  {
+    num: '01',
+    title: 'Discovery',
+    desc: 'Unearthing baseline expectations, system dependencies, constraints, and operational goals.',
+    output: 'Alignment Brief & Audit',
+    duration: 'Week 1'
+  },
+  {
+    num: '02',
+    title: 'Strategy',
+    desc: 'Defining architectural structure, user mapping, technology stacks, and feature priority blueprints.',
+    output: 'System Blueprint & Roadmap',
+    duration: 'Week 2'
+  },
+  {
+    num: '03',
+    title: 'Design',
+    desc: 'Expressive interface layouts, design tokens, micro-interactions, and visual identity synthesis.',
+    output: 'Interactive Prototype & Kit',
+    duration: 'Weeks 3â€“4'
+  },
+  {
+    num: '04',
+    title: 'Development',
+    desc: 'Rigorous frontend composition, database integration, animation timelines, and clean engineering.',
+    output: 'Staging Build & QA Suite',
+    duration: 'Weeks 5â€“8'
+  },
+  {
+    num: '05',
+    title: 'Launch & Support',
+    desc: 'Comprehensive continuous integration, deployment, performance audits, and lifelong system care.',
+    output: 'Production Release & Care',
+    duration: 'Ongoing'
+  }
+];
+
+const INFO_PAGES = {
+  about: {
+    kicker: 'STUDIO Â· ABOUT',
+    title: 'Small senior team. High-impact craft.',
+    body: `<p class="text-muted text-sm leading-relaxed mb-4">Founded in London, Delloq Studio partners directly with founders, CTOs, and design leaders to build resilient digital products without agency bloat.</p>
+           <p class="text-muted text-sm leading-relaxed mb-6">Every engagement is led hands-on by principal engineers and designers who care equally about expressive aesthetics and clean, maintainable code.</p>
+           <div class="grid sm:grid-cols-3 gap-3 text-center">
+             <div class="p-4 rounded-xl bg-ink/80 border border-white/10"><div class="font-serif text-2xl font-bold grad-text">9 yrs</div><div class="text-[9.5px] font-mono text-faint mt-1">OPERATING</div></div>
+             <div class="p-4 rounded-xl bg-ink/80 border border-white/10"><div class="font-serif text-2xl font-bold text-white">12</div><div class="text-[9.5px] font-mono text-faint mt-1">SENIOR BUILDERS</div></div>
+             <div class="p-4 rounded-xl bg-ink/80 border border-white/10"><div class="font-serif text-2xl font-bold grad-text">47+</div><div class="text-[9.5px] font-mono text-faint mt-1">SHIPPED APPS</div></div>
+           </div>`
+  },
+  careers: {
+    kicker: 'STUDIO Â· CAREERS',
+    title: 'Open Roles',
+    body: `<p class="text-muted text-sm leading-relaxed mb-5">Remote-first across Europe &amp; UK hours with deep-focus mornings and async collaboration.</p>
+           <div class="space-y-3">
+             <div class="p-4 rounded-xl bg-ink/80 border border-white/10 flex items-center justify-between gap-4">
+               <div><div class="font-serif font-bold text-sm">Senior Creative Developer</div><div class="text-[11px] font-mono text-faint mt-1">WebGL Â· GSAP Â· React Â· Remote</div></div>
+               <button type="button" onclick="applyRole('Senior Creative Developer')" class="text-[11px] font-mono text-orange hover:underline shrink-0">Apply â†’</button>
+             </div>
+             <div class="p-4 rounded-xl bg-ink/80 border border-white/10 flex items-center justify-between gap-4">
+               <div><div class="font-serif font-bold text-sm">Staff Product Designer</div><div class="text-[11px] font-mono text-faint mt-1">Design Systems Â· Figma Â· London/Remote</div></div>
+               <button type="button" onclick="applyRole('Staff Product Designer')" class="text-[11px] font-mono text-orange hover:underline shrink-0">Apply â†’</button>
+             </div>
+           </div>`
+  },
+  blog: {
+    kicker: 'STUDIO Â· JOURNAL',
+    title: 'Notes on Design & Engineering',
+    body: `<div class="space-y-4">
+             <article class="p-4 rounded-xl bg-ink/80 border border-white/10">
+               <div class="text-[9.5px] font-mono text-orange mb-1">OCT 2026 Â· MOTION</div>
+               <h4 class="font-serif font-bold text-sm mb-1">Building 60fps Object-Oriented Canvas Backgrounds</h4>
+               <p class="text-muted text-xs leading-relaxed">How we keep ambient geometric motion lightweight, DPR-crisp, and respectful of reduced-motion preferences.</p>
+             </article>
+             <article class="p-4 rounded-xl bg-ink/80 border border-white/10">
+               <div class="text-[9.5px] font-mono text-magenta mb-1">AUG 2026 Â· SYSTEMS</div>
+               <h4 class="font-serif font-bold text-sm mb-1">Dark-Mode Contrast Tokens That Actually Scale</h4>
+               <p class="text-muted text-xs leading-relaxed">Practical spacing, hairline borders, and surface elevation rules behind our client design kits.</p>
+             </article>
+           </div>`
+  },
+  privacy: {
+    kicker: 'LEGAL Â· PRIVACY',
+    title: 'Privacy Policy',
+    body: `<p class="text-muted text-sm leading-relaxed mb-4">Any details submitted through the Delloq contact form are used strictly to respond to your project inquiry.</p>
+           <p class="text-muted text-sm leading-relaxed">In this static preview build, submissions are stored locally in your browser's <code class="text-orange">localStorage</code> only and are not sent to any third-party server.</p>`
+  },
+  terms: {
+    kicker: 'LEGAL Â· TERMS',
+    title: 'Terms of Use',
+    body: `<p class="text-muted text-sm leading-relaxed mb-4">All designs, interactive demos, case study summaries, and brand assets displayed on this site belong to Delloq Studio.</p>
+           <p class="text-muted text-sm leading-relaxed">Timelines and pricing ranges shown on service cards are indicative starting estimates confirmed in a formal Statement of Work.</p>`
+  }
+};
+
+/* =========================================================================
+   3. INTERACTIVE CONTROLLERS
+   ========================================================================= */
+
+const scene = new BackgroundScene('bg-canvas');
+
+// Toast
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  document.getElementById('toast-text').textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+// Modal
+const modalBackdrop = document.getElementById('modal-backdrop');
+const modalKicker = document.getElementById('modal-kicker');
+const modalBody = document.getElementById('modal-body');
+
+function openModal(kicker, html) {
+  modalKicker.textContent = kicker;
+  modalBody.innerHTML = html;
+  modalBackdrop.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  modalBackdrop.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modal-close').addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal(); });
+
+window.bookService = (name) => {
+  closeModal();
+  document.getElementById('f-service').value = name;
+  document.getElementById('form-success').classList.add('hidden');
+  document.getElementById('contact-form').classList.remove('hidden');
+  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => document.getElementById('f-name').focus(), 550);
+  showToast(`Selected "${name}"`);
+};
+
+window.applyRole = (role) => {
+  closeModal();
+  document.getElementById('f-message').value = `Hi Delloq team, I'd love to apply for ${role}. Here's my portfolio: `;
+  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => document.getElementById('f-name').focus(), 550);
+};
+
+// Motion toggle
+const motionDot = document.getElementById('motion-dot');
+const motionLabel = document.getElementById('motion-label');
+function syncMotion(on) {
+  motionLabel.textContent = on ? 'Motion: On' : 'Motion: Off';
+  motionDot.className = `w-1.5 h-1.5 rounded-full ${on ? 'bg-magenta' : 'bg-faint'}`;
+}
+syncMotion(scene.mode === 'on');
+document.getElementById('motion-toggle').addEventListener('click', () => {
+  const next = scene.mode === 'on' ? 'off' : 'on';
+  scene.setMode(next);
+  syncMotion(next === 'on');
+  showToast(next === 'on' ? 'Moving background enabled' : 'Background motion paused');
+});
+
+// Mobile menu
+const mobileBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const bTop = document.getElementById('burger-top');
+const bBot = document.getElementById('burger-bot');
+function closeMobile() {
+  mobileMenu.classList.add('hidden');
+  mobileBtn.setAttribute('aria-expanded', 'false');
+  bTop.style.transform = '';
+  bBot.style.transform = '';
+}
+mobileBtn.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('hidden') === false;
+  mobileBtn.setAttribute('aria-expanded', String(open));
+  bTop.style.transform = open ? 'translateY(4px) rotate(45deg)' : '';
+  bBot.style.transform = open ? 'translateY(-4px) rotate(-45deg)' : '';
+});
+document.querySelectorAll('.mobile-nav-link').forEach(a => a.addEventListener('click', closeMobile));
+
+// Spotlight glow on .studio-card
+document.addEventListener('mousemove', (e) => {
+  const card = e.target.closest('.studio-card');
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  card.style.setProperty('--my', `${e.clientY - r.top}px`);
+}, { passive: true });
+
+// Scroll progress, header tint & nav scroll spy
+const progress = document.getElementById('scroll-progress');
+const header = document.getElementById('site-header');
+const navLinks = document.querySelectorAll('.nav-link');
+const secs = ['services', 'work', 'process', 'contact'].map(id => document.getElementById(id));
+
+window.addEventListener('scroll', () => {
+  const sy = window.scrollY;
+  const dh = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = `${dh > 0 ? (sy / dh) * 100 : 0}%`;
+  header.classList.toggle('bg-ink/90', sy > 30);
+  let cur = '';
+  secs.forEach(s => { if (s && sy >= s.offsetTop - 220) cur = s.id; });
+  navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${cur}`));
+}, { passive: true });
+
+// Render Services cards
+const servicesGrid = document.getElementById('services-grid');
+servicesGrid.innerHTML = SERVICES.map(s => `
+  <button type="button" data-service-id="${s.id}"
+    class="reveal studio-card rounded-2xl p-7 text-left w-full group cursor-pointer">
+    <div class="flex items-start justify-between mb-8">
+      <div class="w-9 h-9 rounded-lg border flex items-center justify-center font-mono text-sm ${s.iconClass}">
+        ${s.icon}
+      </div>
+      <span class="font-serif font-bold text-3xl text-white/[0.08] group-hover:text-orange/40 transition-colors leading-none">${s.num}</span>
+    </div>
+    <h3 class="font-serif font-bold text-xl text-white mb-2 flex items-center justify-between gap-2">
+      <span>${s.title}</span>
+      <span class="text-faint text-xs group-hover:text-orange transition-colors">â†—</span>
+    </h3>
+    <p class="text-muted text-xs leading-relaxed mb-6">${s.short}</p>
+    <div class="flex flex-wrap gap-1.5">
+      ${s.tags.map(t => `<span class="tag-pill">${t}</span>`).join('')}
+    </div>
+  </button>
+`).join('');
+
+servicesGrid.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-service-id]');
+  if (!btn) return;
+  const s = SERVICES.find(i => i.id === btn.dataset.serviceId);
+  openModal(`CAPABILITY ${s.num}`, `
+    <h3 id="modal-title" class="font-serif font-bold text-2xl sm:text-3xl mb-3">${s.title}</h3>
+    <p class="text-muted text-sm leading-relaxed mb-6">${s.short}</p>
+    <div class="grid grid-cols-2 gap-3 mb-6">
+      <div class="p-4 rounded-xl bg-ink/80 border border-white/10">
+        <div class="text-[9.5px] font-mono text-faint tracking-wider mb-1">TYPICAL TIMELINE</div>
+        <div class="font-semibold text-sm">${s.timeline}</div>
+      </div>
+      <div class="p-4 rounded-xl bg-ink/80 border border-white/10">
+        <div class="text-[9.5px] font-mono text-faint tracking-wider mb-1">STARTING INVESTMENT</div>
+        <div class="font-semibold text-sm grad-text">${s.starting}</div>
+      </div>
+    </div>
+    <div class="mb-7">
+      <div class="text-[10px] font-mono text-faint tracking-wider mb-3">WHAT'S INCLUDED</div>
+      <ul class="space-y-2.5 text-sm text-muted">
+        ${s.deliverables.map(d => `<li class="flex items-start gap-2.5"><span class="text-orange mt-0.5">âœ¦</span><span>${d}</span></li>`).join('')}
+      </ul>
+    </div>
+    <button type="button" onclick="bookService('${s.title}')"
+      class="grad-btn text-[11px] font-mono font-bold uppercase tracking-wider px-6 py-3 rounded-full w-full">
+      Book ${s.title}
+    </button>
+  `);
+});
+
+// Project Case Study Modals
+document.querySelectorAll('[data-project-id]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = PROJECTS.find(i => i.id === btn.dataset.projectId);
+    openModal(`CASE STUDY Â· ${p.category.toUpperCase()}`, `
+      <div class="rounded-xl overflow-hidden border border-white/10 h-52 mb-6 relative flex items-end p-5">
+        <img src="${p.image}" alt="${p.title}" class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+        <div class="relative z-10">
+          <h3 id="modal-title" class="font-serif font-bold text-2xl sm:text-3xl">${p.title}</h3>
+          <p class="text-[11px] font-mono text-white/70 mt-1">${p.subtitle}</p>
+        </div>
+      </div>
+      <p class="text-sm text-white/90 leading-relaxed mb-6">${p.summary}</p>
+      <div class="grid sm:grid-cols-3 gap-3 mb-6">
+        ${p.metrics.map(m => `
+          <div class="p-4 rounded-xl bg-ink/80 border border-white/10 text-center">
+            <div class="font-serif text-2xl font-bold grad-text">${m.val}</div>
+            <div class="text-[9.5px] font-mono text-faint mt-1 uppercase">${m.label}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5 mb-6 text-xs sm:text-sm">
+        <div>
+          <div class="text-[9.5px] font-mono text-orange tracking-wider mb-1.5">CHALLENGE</div>
+          <p class="text-muted leading-relaxed">${p.challenge}</p>
+        </div>
+        <div>
+          <div class="text-[9.5px] font-mono text-magenta tracking-wider mb-1.5">SOLUTION</div>
+          <p class="text-muted leading-relaxed">${p.solution}</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-1.5 mb-7">
+        ${p.stack.map(t => `<span class="tag-pill">${t}</span>`).join('')}
+      </div>
+      <button type="button" onclick="bookService('Full Product Partnership')"
+        class="grad-btn text-[11px] font-mono font-bold uppercase tracking-wider px-6 py-3 rounded-full w-full">
+        Start a similar project
+      </button>
+    `);
+  });
+});
+
+// Archive Modal (with category filters + live search)
+document.getElementById('open-archives-btn').addEventListener('click', () => {
+  openModal('PROJECT ARCHIVE Â· 2023â€“2026', `
+    <h3 id="modal-title" class="font-serif font-bold text-2xl mb-1.5">Full Studio Archive</h3>
+    <p class="text-muted text-xs mb-4">Filter and search selected historical launches.</p>
+    <div class="flex flex-wrap gap-2 mb-4" id="archive-filters">
+      <button type="button" class="filter-btn active" data-cat="all">All</button>
+      <button type="button" class="filter-btn" data-cat="Fintech">Fintech</button>
+      <button type="button" class="filter-btn" data-cat="Wellness">Wellness</button>
+      <button type="button" class="filter-btn" data-cat="Agency">Agency</button>
+      <button type="button" class="filter-btn" data-cat="AI / SaaS">AI / SaaS</button>
+    </div>
+    <input id="archive-search" type="text" placeholder="Search projects..."
+      class="field w-full bg-ink/80 border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-faint outline-none mb-4" />
+    <div id="archive-list" class="divide-y divide-white/[0.06]"></div>
+  `);
+
+  const all = [
+    ...PROJECTS.map(p => ({ title: p.title, category: p.category, year: p.year, scope: p.subtitle.split('â€”')[0].trim() })),
+    ...ARCHIVE_EXTRA
+  ];
+  let activeCat = 'all';
+
+  const draw = () => {
+    const q = document.getElementById('archive-search').value.trim().toLowerCase();
+    const list = all.filter(it =>
+      (activeCat === 'all' || it.category === activeCat) &&
+      `${it.title} ${it.category} ${it.year} ${it.scope}`.toLowerCase().includes(q)
+    );
+    document.getElementById('archive-list').innerHTML = list.length
+      ? list.map(it => `
+          <div class="py-3 flex items-center justify-between gap-4">
+            <div>
+              <div class="font-serif font-bold text-sm text-white">${it.title}</div>
+              <div class="text-[10.5px] font-mono text-faint mt-0.5">${it.scope}</div>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="tag-pill">${it.category}</span>
+              <span class="font-mono text-[11px] text-muted">${it.year}</span>
+            </div>
+          </div>
+        `).join('')
+      : `<div class="py-8 text-center text-xs font-mono text-faint">No matching projects.</div>`;
+  };
+  draw();
+
+  document.getElementById('archive-search').addEventListener('input', draw);
+  document.getElementById('archive-filters').addEventListener('click', (e) => {
+    const b = e.target.closest('.filter-btn');
+    if (!b) return;
+    document.querySelectorAll('#archive-filters .filter-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    activeCat = b.dataset.cat;
+    draw();
+  });
+});
+
+// Interactive Process Timeline
+const stepsEl = document.getElementById('process-steps');
+const badgeEl = document.getElementById('process-badge');
+let activeStep = 0;
+
+function renderProcess() {
+  stepsEl.innerHTML = PROCESS_STEPS.map((st, i) => `
+    <div class="timeline-step ${i === activeStep ? 'active' : 'inactive'} relative flex items-start gap-4" data-step="${i}" role="button" tabindex="0">
+      <span class="step-dot absolute -left-[22px] top-1.5 w-2.5 h-2.5 rounded-full bg-panel border border-white/25 transition-all"></span>
+      <span class="step-num font-mono text-[10px] text-faint pt-1 transition-colors">${st.num}</span>
+      <div class="flex-1">
+        <div class="flex items-center justify-between gap-3">
+          <h4 class="font-serif font-bold text-base sm:text-lg text-white/85 transition-colors">${st.title}</h4>
+          <span class="font-mono text-[9.5px] text-faint">${st.duration}</span>
+        </div>
+        <p class="text-muted text-xs leading-relaxed mt-1">${st.desc}</p>
+      </div>
+    </div>
+  `).join('');
+
+  const cur = PROCESS_STEPS[activeStep];
+  badgeEl.innerHTML = `
+    <div class="min-w-0">
+      <div class="font-mono text-[9px] tracking-[0.14em] text-orange uppercase">Phase ${cur.num} Â· ${cur.duration}</div>
+      <div class="font-serif font-bold text-sm text-white truncate">${cur.output}</div>
+    </div>
+    <span class="w-2 h-2 rounded-full bg-magenta live-dot shrink-0"></span>
+  `;
+}
+renderProcess();
+
+stepsEl.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-step]');
+  if (!el) return;
+  activeStep = Number(el.dataset.step);
+  renderProcess();
+});
+stepsEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    const el = e.target.closest('[data-step]');
+    if (!el) return;
+    e.preventDefault();
+    activeStep = Number(el.dataset.step);
+    renderProcess();
+  }
+});
+
+// Reveal on Scroll
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('is-visible'); revealObs.unobserve(en.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// Animated Stat Counters
+let statsDone = false;
+const statsObs = new IntersectionObserver((entries) => {
+  if (statsDone || !entries[0].isIntersecting) return;
+  statsDone = true;
+  document.querySelectorAll('[data-counter]').forEach(el => {
+    const target = Number(el.dataset.counter);
+    const suffix = el.dataset.suffix || '';
+    const t0 = performance.now();
+    const run = (now) => {
+      const p = Math.min(1, (now - t0) / 1200);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (p < 1) requestAnimationFrame(run);
+    };
+    requestAnimationFrame(run);
+  });
+  statsObs.disconnect();
+}, { threshold: 0.35 });
+statsObs.observe(document.getElementById('stats-section'));
+
+// Footer info modals
+document.querySelectorAll('[data-info-modal]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = INFO_PAGES[btn.dataset.infoModal];
+    if (p) openModal(p.kicker, `<h3 id="modal-title" class="font-serif font-bold text-2xl mb-4">${p.title}</h3>${p.body}`);
+  });
+});
+
+// Copy email
+document.getElementById('copy-email-btn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('hello@delloq.com'); showToast('Copied hello@delloq.com'); }
+  catch { showToast('hello@delloq.com'); }
+});
+
+// Contact form validation + localStorage
+const form = document.getElementById('contact-form');
+const success = document.getElementById('form-success');
+const errEl = document.getElementById('form-error');
+const submitBtn = document.getElementById('submit-btn');
+const submitText = document.getElementById('submit-text');
+const spinner = document.getElementById('submit-spinner');
+const savedBox = document.getElementById('saved-inquiries-box');
+const savedCount = document.getElementById('saved-count');
+const KEY = 'delloq_inquiries_v1';
+
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+const syncSaved = () => {
+  const items = load();
+  savedBox.classList.toggle('hidden', items.length === 0);
+  savedCount.textContent = String(items.length);
+};
+syncSaved();
+
+document.getElementById('clear-inquiries-btn').addEventListener('click', () => {
+  localStorage.removeItem(KEY);
+  syncSaved();
+  showToast('Local history cleared');
+});
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  errEl.classList.add('hidden');
+  const name = document.getElementById('f-name').value.trim();
+  const company = document.getElementById('f-company').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const budget = document.getElementById('f-budget').value;
+  const service = document.getElementById('f-service').value;
+  const message = document.getElementById('f-message').value.trim();
+
+  if (!name || !email || !message) {
+    errEl.textContent = 'Please fill in your name, email, and message.';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errEl.textContent = 'Please enter a valid email address.';
+    errEl.classList.remove('hidden');
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitText.textContent = 'Sending...';
+  spinner.classList.remove('hidden');
+
+  setTimeout(() => {
+    const items = load();
+    items.unshift({ name, company, email, budget, service, message, createdAt: new Date().toISOString() });
+    localStorage.setItem(KEY, JSON.stringify(items.slice(0, 20)));
+    syncSaved();
+
+    submitBtn.disabled = false;
+    submitText.textContent = 'Send Message';
+    spinner.classList.add('hidden');
+
+    document.getElementById('success-name').textContent = name;
+    document.getElementById('success-service').textContent = service;
+    form.classList.add('hidden');
+    success.classList.remove('hidden');
+    showToast('Inquiry sent & saved');
+  }, 600);
+});
+
+document.getElementById('reset-form-btn').addEventListener('click', () => {
+  form.reset();
+  success.classList.add('hidden');
+  form.classList.remove('hidden');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+/* =========================================================================
+   DELLOQ STUDIO — CUSTOM STYLESHEET
+   Pairs with Tailwind CDN config inside delloq company website.html
+   ========================================================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #070709;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Live OOP moving-objects canvas behind entire page */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Subtle dark vignette so text stays ultra crisp over moving objects */
+.bg-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 10%, rgba(168, 22, 105, 0.22), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 85% 30%, rgba(255, 138, 30, 0.08), transparent 65%),
+    radial-gradient(circle at 50% 50%, transparent 45%, rgba(7, 7, 9, 0.65) 100%);
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Typography & Gradients */
+.grad-text {
+  background: linear-gradient(95deg, #FF2E8A 0%, #FF6B52 50%, #FFB01E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grad-italic {
+  background: linear-gradient(95deg, #FF3B6B 0%, #FF2E9A 52%, #C932D8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grad-btn {
+  background: linear-gradient(95deg, #FF2E9A 0%, #FF8A1E 100%);
+  color: #09090B;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+}
+
+.grad-btn:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px -8px rgba(255, 46, 154, 0.6);
+}
+
+.grad-btn:active {
+  transform: translateY(0);
+}
+
+/* Hollow thin white serif outline ("That Endure.") */
+.outline-serif {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.72);
+}
+
+/* Glass dark studio cards */
+.studio-card {
+  position: relative;
+  background: rgba(16, 16, 20, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+  overflow: hidden;
+}
+
+.studio-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 46, 154, 0.11),
+    rgba(255, 138, 30, 0.04) 40%,
+    transparent 72%
+  );
+  z-index: 0;
+}
+
+.studio-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.studio-card:hover {
+  border-color: rgba(255, 138, 30, 0.28);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -24px rgba(255, 46, 154, 0.35);
+}
+
+.studio-card:hover::before {
+  opacity: 1;
+}
+
+/* Work image cards */
+.work-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #101014;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.work-card img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.work-card:hover {
+  border-color: rgba(255, 138, 30, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 22px 48px -26px rgba(255, 46, 154, 0.45);
+}
+
+.work-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Tag pill */
+.tag-pill {
+  font-family: 'Space Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: #9A9AA5;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+
+/* Marquee */
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Live pulse dot */
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.15); }
+}
+
+.live-dot {
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+/* Active nav underline */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1px;
+  background: linear-gradient(90deg, #FF2E9A, #FF8A1E);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.nav-link.active {
+  color: #ffffff;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Process timeline */
+.timeline-step {
+  position: relative;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.timeline-step.inactive {
+  opacity: 0.62;
+}
+
+.timeline-step:hover {
+  opacity: 1;
+}
+
+.timeline-step.active h4 {
+  color: #ffffff;
+}
+
+.timeline-step.active .step-dot {
+  background: linear-gradient(135deg, #FF2E9A, #FF8A1E);
+  box-shadow: 0 0 12px rgba(255, 46, 154, 0.8);
+  border-color: transparent;
+}
+
+.timeline-step.active .step-num {
+  color: #FF8A1E;
+}
+
+/* Modal */
+.modal-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-panel {
+  transform: translateY(16px) scale(0.98);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.modal-backdrop.open .modal-panel {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Filter buttons inside Archive modal */
+.filter-btn {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #23232A;
+  color: #8D8D98;
+  background: rgba(16, 16, 20, 0.9);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: #fff;
+  border-color: #464652;
+}
+
+.filter-btn.active {
+  background: linear-gradient(95deg, #FF2E9A 0%, #FF8A1E 100%);
+  color: #070709;
+  border-color: transparent;
+  font-weight: 700;
+}
+
+/* Toast */
+.toast {
+  transform: translateY(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Scroll progress hairline */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  z-index: 60;
+  background: linear-gradient(90deg, #FF2E9A, #FF8A1E, #FFB01E);
+}
+
+/* Gradient hairline above footer */
+.footer-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 46, 154, 0.45) 0%, rgba(255, 138, 30, 0.45) 50%, rgba(255, 46, 154, 0.12) 100%);
+}
+
+/* Focus ring for inputs */
+.field:focus {
+  border-color: rgba(255, 138, 30, 0.65);
+  box-shadow: 0 0 0 3px rgba(255, 46, 154, 0.12);
+}
+
+/* Subtle hero glow behind CTA */
+.cta-glow {
+  background: radial-gradient(ellipse 680px 320px at 50% 50%, rgba(200, 26, 118, 0.16), transparent 68%);
+}
+
+/* Selection & Scrollbar */
+::selection {
+  background: #FF2E9A;
+  color: #070709;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #26262f;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a48;
+}
+
+/* Accessibility: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .live-dot {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
